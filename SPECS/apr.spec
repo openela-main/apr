@@ -12,7 +12,7 @@
 Summary: Apache Portable Runtime library
 Name: apr
 Version: 1.7.5
-Release: 2%{?dist}
+Release: 3%{?dist}
 # Apache-2.0: everything
 # ISC: network_io/apr-1.4.6/network_io/unix/inet_?to?.c
 # BSD-4-Clause-UC:  strings/apr_snprintf.c, strings/apr_fnmatch.c,
@@ -30,6 +30,7 @@ Patch1: apr-1.7.2-libdir.patch
 Patch2: apr-1.2.7-pkgconf.patch
 Patch3: apr-1.7.0-deepbind.patch
 Patch4: apr-1.7.2-autoconf.patch
+Patch5: RHEL-107890.patch
 BuildRequires: gcc, autoconf, libtool, libuuid-devel, python3
 BuildRequires: make
 
@@ -135,6 +136,9 @@ popd
 %{_datadir}/aclocal/*.m4
 
 %changelog
+* Tue Sep 09 2025 RHEL Packaging Agent <jotnar@redhat.com> - 1.7.5-3
+- resolves: RHEL-107890
+
 * Tue Oct 29 2024 Troy Dawson <tdawson@redhat.com> - 1.7.5-2
 - Bump release for October 2024 mass rebuild:
   Resolves: RHEL-64018
